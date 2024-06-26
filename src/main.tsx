@@ -1,0 +1,37 @@
+
+import ReactDOM from "react-dom/client";
+import App from "./App"
+import "./index.css";
+import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { ThemeProvider } from "./components/custom/theme/theme-provider";
+import { listen } from "@tauri-apps/api/event";
+//import { SignalRProvider } from "./context/signal-r";
+import { SignalRProvider } from "./modules/signalR/context/signal-r";
+
+// w
+const queryClient = new QueryClient()
+
+
+listen("tauri://close-requested", () => {
+  //sendNotification("Adios")
+  console.log("ADIOS");
+})
+
+
+ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
+  <ThemeProvider defaultTheme="system" storageKey="theme">
+    <QueryClientProvider client={queryClient}>
+      <SignalRProvider
+        //url='https://tarija.upds.edu.bo/SANDBOX/secac-api/device-connection'
+        url='https://tarija.upds.edu.bo/SANDBOX/secac-api/device-connection'
+      >
+        <App />
+      </SignalRProvider>
+      {/*  <SignalRProvider>
+        <App />
+      </SignalRProvider> */}
+      <ReactQueryDevtools initialIsOpen={false} buttonPosition="bottom-left" />
+    </QueryClientProvider>
+  </ThemeProvider>,
+);

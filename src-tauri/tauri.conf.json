@@ -1,0 +1,91 @@
+{
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "beforeBuildCommand": "pnpm build",
+    "devPath": "http://localhost:1420",
+    "distDir": "../dist"
+  },
+  "package": {
+    "productName": "FeedBack",
+    "version": "1.0.1"
+  },
+  "tauri": {
+    "allowlist": {
+      "all": false,
+      "window": {
+        "all": true
+      },
+      "shell": {
+        "all": false,
+        "open": true,
+        "execute": true,
+        "scope": [
+          {
+            "name": "get-user",
+            "cmd": "whoami",
+            "args": true,
+            "sidecar": false
+          }
+        ],
+        "sidecar": true
+      },
+      "protocol": {
+        "asset": true,
+        "assetScope": [
+          "**"
+        ]
+      },
+      "path": {
+        "all": true
+      },
+      "dialog": {
+        "all": true
+      },
+      "process": {
+        "all": false,
+        "exit": false,
+        "relaunch": true,
+        "relaunchDangerousAllowSymlinkMacos": false
+      },
+      "os": {
+        "all": true
+      }
+    },
+    "windows": [
+      {
+        "title": "FeedBack",
+        "center": true,
+        "decorations": false,
+        "height": 720,
+        "width": 1280
+      }
+    ],
+    "security": {
+      "csp": null
+    },
+    "bundle": {
+      "active": true,
+      "targets": "all",
+      "identifier": "com.feedback.upds",
+      "copyright": "Copyright © 2024 FeedBack",
+      "icon": [
+        "icons/32x32.png",
+        "icons/128x128.png",
+        "icons/128x128@2x.png",
+        "icons/icon.icns",
+        "icons/icon.ico"
+      ]
+    },
+    "updater": {
+      "active": true,
+      "dialog": false,
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDIxNDA4MUJDMDY3QjI5MEIKUldRTEtYc0d2SUZBSWQ4VVZ5T0VwMDJNdVNaRjIzNHlLRjUyODZuQiswQU9XWGpBN3BrQ3V1NUUK",
+      "endpoints": [
+        "https://secac-updater.vercel.app/update?current_version={{current_version}}&target={{target}}&arch={{arch}}"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}
