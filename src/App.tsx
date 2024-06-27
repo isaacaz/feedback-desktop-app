@@ -10,32 +10,47 @@ import { useAppStore } from "./store/use-app-store";
 import { useDevicesRealtime } from "./modules/devices/hooks/use-devices";
 import { useDeviceConnection } from "./modules/devices/hooks/use-device-mutations";
 import { useSignalRContext } from "./modules/signalR/hooks/use-signal-r-context";
+import CardError from "./modules/shared/components/card-error";
+import Debugger from "./modules/home/components/debugger";
+import { useCheckUpdates } from "./modules/updater/hooks/use-check-updates";
+import UpdateDialog from "./components/custom/update-dialog";
 
 const App = () => {
+  const {
+    setSelectedDepartment,
+    setUser,
+    selectedDepartment,
+    user,
+    selectedDevice,
+    setOnlineDevice,
+  } = useAppStore();
+  const dataByWindowsUserQuery = useDataByWindowsUser();
+  const updateMutation = useCheckUpdates();
+  const update = updateMutation.data;
 
-  const { setSelectedDepartment, setUser, selectedDepartment, user, selectedDevice, setOnlineDevice } = useAppStore()
-  const dataByWindowsUserQuery = useDataByWindowsUser()
+  const { connectDeviceMutation } = useDeviceConnection();
+  const signalR = useSignalRContext();
 
-  const { connectDeviceMutation } = useDeviceConnection()
-  const signalR = useSignalRContext()
+  useDevicesRealtime(
+    {
+      where: [
+        {
+          field: "idDepartment",
+          operator: "==",
+          value: selectedDepartment?.id,
+        },
+      ],
+    },
+    {
+      enabled: Boolean(selectedDepartment?.id),
+    },
+  );
 
-  useDevicesRealtime({
-    where: [
-      {
-        field: "idDepartment",
-        operator: "==",
-        value: selectedDepartment?.id
-      }
-    ]
-  }, {
-    enabled: Boolean(selectedDepartment?.id)
-  })
+  const dataWindowsUser = dataByWindowsUserQuery.data;
 
-  const dataWindowsUser = dataByWindowsUserQuery.data
+  const [trayInicialized, setTrayInicialized] = useState(false);
 
-  const [trayInicialized, setTrayInicialized] = useState(false)
-
-  const [firstConnection, setFirstConnection] = useState(false)
+  const [firstConnection, setFirstConnection] = useState(false);
 
   const startTray = async () => {
     /*  if (trayInicialized) return
@@ -86,47 +101,52 @@ const App = () => {
      } catch (error) {
        console.log(error);
      } */
-
-
-
-  }
+  };
 
   useEffect(() => {
     startTray();
-  }, [])
+  }, []);
 
   const startConnectionDevice = async () => {
-    signalR.on('ConnectDevice', (msg) => {
+    signalR.on("ConnectDevice", (msg) => {
       console.log(msg, "XD");
-    })
+    });
 
-    signalR.on('DisconnectMessage', async () => {
-      await signalR.stop()
-    })
+    signalR.on("DisconnectMessage", async () => {
+      await signalR.stop();
+    });
 
     if (signalR?.state !== "Connected") {
-      await signalR.start()
+      await signalR.start();
     }
 
     const payload = {
       idDevice: selectedDevice.id,
-      idUser: user.id
-    }
+      idUser: user.id,
+    };
 
-    await connectDeviceMutation.mutateAsync(payload)
-    setFirstConnection(true)
-  }
+    await connectDeviceMutation.mutateAsync(payload);
+    setFirstConnection(true);
+  };
 
-  useEffect(() => {
-    if (selectedDevice?.id && user?.id && !firstConnection && signalR?.state === "Connected") {
-      startConnectionDevice()
-    }
-  }, [selectedDevice, signalR?.state, firstConnection])
+  useEffect(() => updateMutation.mutate(), []);
 
   useEffect(() => {
-    if (dataWindowsUser?.deparment) setSelectedDepartment(dataWindowsUser.deparment)
-    if (dataWindowsUser?.user) setUser(dataWindowsUser.user)
-  }, [dataWindowsUser])
+    if (
+      selectedDevice?.id &&
+      user?.id &&
+      !firstConnection &&
+      signalR?.state === "Connected"
+    ) {
+      startConnectionDevice();
+    }
+  }, [selectedDevice, signalR?.state, firstConnection]);
+
+  useEffect(() => {
+    if (dataWindowsUser?.deparment)
+      setSelectedDepartment(dataWindowsUser.deparment);
+    if (dataWindowsUser?.user) setUser(dataWindowsUser.user);
+  }, [dataWindowsUser]);
 
   /*   useEffect(() => {
       setOnlineDevice(true)
@@ -160,15 +180,21 @@ const App = () => {
       []
     ); */
 
+  if (dataByWindowsUserQuery.isLoading) return <Loader />;
+  if (dataByWindowsUserQuery.isPending) return <Loader />;
+  if (dataByWindowsUserQuery.isError)
+    return (
+      <CardError
+        className="h-screen"
+        onRetry={() => {
+          dataByWindowsUserQuery.refetch();
+        }}
+      />
+    );
 
-  if (dataByWindowsUserQuery.isLoading) return <h1>CARGANDO DEPARTAMENTO</h1>
-  if (dataByWindowsUserQuery.isPending) return <h1>CARGANDO DEPARTAMENTO</h1>
-  if (dataByWindowsUserQuery.isError) return <h1>ERROR AL CARGAR DEPARTAMENTO</h1>
-
-  if (!selectedDepartment?.id || !user?.id) return <h1>SIN DATOS</h1>
+  if (!selectedDepartment?.id || !user?.id) return <h1>SIN DATOS</h1>;
 
   return (
-
     <TooltipProvider delayDuration={0}>
       <Suspense fallback={<Loader />}>
         <RouterProvider
@@ -178,9 +204,15 @@ const App = () => {
         />
 
         <Toaster position="bottom-right" />
+
+        <UpdateDialog update={update} cancellable={false} />
+
+        {/* FLOATING FAB RIGHT */}
+        <div className="fixed bottom-4 right-4">
+          <Debugger />
+        </div>
       </Suspense>
     </TooltipProvider>
-
   );
 };
 

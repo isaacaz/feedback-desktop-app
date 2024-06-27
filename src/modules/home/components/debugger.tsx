@@ -54,6 +54,7 @@ const FormDebugger = () => {
         defaultValues: fakeUser
 
     })
+    console.log("🚀 ~ FormDebugger ~ fakeUser:", fakeUser)
 
     const departmentsQuery = useDepartments()
     const departments = departmentsQuery.data ?? []
@@ -78,8 +79,14 @@ const FormDebugger = () => {
     }
 
     useEffect(() => {
-        form.setValue("email", "")
+        if (!form.watch("idDepartment")) return
+        const email = form.getValues("email")
+
+        if (!users.find(user => user.email === email)) {
+            form.setValue("email", "")
+        }
     }, [form.watch("idDepartment")])
+
 
     return (
         <>
@@ -115,13 +122,13 @@ const FormDebugger = () => {
                                             </Button>
                                         </FormControl>
                                     </PopoverTrigger>
-                                    <PopoverContent className="w-[200px] p-0">
+                                    <PopoverContent className="w-full p-0">
                                         <Command>
                                             <CommandInput placeholder="Buscar..." />
                                             <CommandEmpty>No hay data.</CommandEmpty>
                                             <CommandList>
                                                 <CommandGroup>
-                                                    {departments.map((department) => (
+                                                    {departments.toSorted((a, b) => a.name.localeCompare(b.name)).map((department) => (
                                                         <CommandItem
                                                             value={department.name}
                                                             key={department.id}
@@ -179,13 +186,13 @@ const FormDebugger = () => {
                                             </Button>
                                         </FormControl>
                                     </PopoverTrigger>
-                                    <PopoverContent className="w-[200px] p-0">
+                                    <PopoverContent className="w-full p-0">
                                         <Command>
                                             <CommandInput placeholder="Buscar..." />
                                             <CommandEmpty>No hay data.</CommandEmpty>
                                             <CommandList>
                                                 <CommandGroup>
-                                                    {users.map((user) => (
+                                                    {users.toSorted((a, b) => a.name.localeCompare(b.name)).map((user) => (
                                                         <CommandItem
                                                             value={user.name}
                                                             key={user.id}
@@ -218,6 +225,10 @@ const FormDebugger = () => {
                     />
 
                     <Button type="submit">Confirmar</Button>
+                    <Button type="button" variant="destructive" className="ml-2" onClick={async () => {
+                        setFakeUser(null)
+                        await relaunch()
+                    }}>Limpiar</Button>
                 </form>
             </Form>
 

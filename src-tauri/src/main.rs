@@ -28,7 +28,7 @@ fn main() {
         .plugin(
             tauri_plugin_log::Builder::default()
                 .targets([
-                    // LogTarget::LogDir,
+                    LogTarget::LogDir,
                     LogTarget::Folder(app_root()),
                     LogTarget::Stdout,
                     LogTarget::Webview,

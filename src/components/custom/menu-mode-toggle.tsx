@@ -27,7 +27,9 @@ export function MenuModeToggle() {
 
   return (
     <MenubarMenu>
-      <MenubarTrigger>Tema</MenubarTrigger>
+      <MenubarTrigger>
+        Tema
+      </MenubarTrigger>
       <MenubarContent forceMount>
         <MenubarRadioGroup value={theme}>
           <MenubarRadioItem value="light" onClick={() => setTheme("light")}>

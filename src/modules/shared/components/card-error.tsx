@@ -9,10 +9,12 @@ import {
 import { cn } from "@/lib/utils";
 import { RefreshCcw, TriangleAlert, TriangleAlertIcon } from "lucide-react";
 
-type CardErrorProps = React.HTMLAttributes<HTMLDivElement>;
+type CardErrorProps = React.HTMLAttributes<HTMLDivElement> & {
+  onRetry?: () => void;
+}
 
 const CardError: React.FC<CardErrorProps> = (props) => {
-  const { className, ...rest } = props
+  const { className, onRetry, ...rest } = props
   return (
     <Card className={cn([
       "w-full grid place-items-center",
@@ -28,7 +30,7 @@ const CardError: React.FC<CardErrorProps> = (props) => {
             Hubo un error procesando la solicitud. Por favor, intenta de nuevo.
           </CardDescription>
         </div>
-        <Button variant="outline">
+        <Button variant="outline" onClick={onRetry}>
           Reintentar <RefreshCcw className="size-4 ml-2" />
         </Button>
       </CardContent>

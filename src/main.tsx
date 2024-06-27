@@ -1,6 +1,7 @@
 
 import ReactDOM from "react-dom/client";
 import App from "./App"
+import "./styles/windows-bar.css"
 import "./index.css";
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
@@ -8,10 +9,22 @@ import { ThemeProvider } from "./components/custom/theme/theme-provider";
 import { listen } from "@tauri-apps/api/event";
 //import { SignalRProvider } from "./context/signal-r";
 import { SignalRProvider } from "./modules/signalR/context/signal-r";
+import { error, attachConsole } from "tauri-plugin-log-api";
 
-// w
-const queryClient = new QueryClient()
+(async () => {
+  const detach = await attachConsole();
+})()
 
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      throwOnError: (e) => {
+        error(`${e.name} ${e.message}`)
+        return false
+      }
+    }
+  }
+})
 
 listen("tauri://close-requested", () => {
   //sendNotification("Adios")

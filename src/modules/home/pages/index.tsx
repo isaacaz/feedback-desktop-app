@@ -58,7 +58,7 @@ const HomePage = () => {
   if (isLoading) return <ContentLayout filled title={`${user.name} - ${selectedDepartment.name}`} navbar={false}>
     <div className="flex flex-wrap gap-4">
       {Array.from({ length: 3 }).map((_, i) => (
-        <DeviceSkeleton key={i} className="flex-[350px]" />
+        <DeviceSkeleton key={`skeleton-${i}`} className="flex-[350px]" />
       ))}
     </div>
   </ContentLayout>
@@ -81,10 +81,7 @@ const HomePage = () => {
         ))}
       </ul>
 
-      {/* FLOATING FAB RIGHT */}
-      <div className="fixed bottom-4 right-4">
-        <Debugger />
-      </div>
+
     </ContentLayout>
   )
 }
