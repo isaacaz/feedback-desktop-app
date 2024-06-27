@@ -10,6 +10,7 @@ import { listen } from "@tauri-apps/api/event";
 //import { SignalRProvider } from "./context/signal-r";
 import { SignalRProvider } from "./modules/signalR/context/signal-r";
 import { error, attachConsole } from "tauri-plugin-log-api";
+import Debugger from "./modules/home/components/debugger";
 
 (async () => {
   const detach = await attachConsole();
@@ -41,6 +42,10 @@ ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
       >
         <App />
       </SignalRProvider>
+      
+      <div className="fixed bottom-4 right-4">
+          <Debugger />
+        </div>
       {/*  <SignalRProvider>
         <App />
       </SignalRProvider> */}

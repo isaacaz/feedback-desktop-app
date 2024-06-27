@@ -37,7 +37,7 @@ const UpdateDialog: React.FC<Props> = ({
         }
       }}
     >
-      <DialogContent>
+      <DialogContent closable={cancellable}>
         <DialogTitle className="sr-only">Update</DialogTitle>
         {update && <UpdateCard update={update} cancellable={cancellable} />}
       </DialogContent>
@@ -91,7 +91,7 @@ const UpdateCard = ({
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
-        <Markdown className="prose">{manifest.body}</Markdown>
+        <Markdown className="prose dark:text-white dark:prose-h1:text-white dark:prose-h2:text-white dark:prose-h3:text-white dark:prose-h4:text-white dark:prose-p:text-white dark:prose-strong:text-white dark:prose-hr:border-border dark:prose-a:text-white">{manifest.body}</Markdown>
 
         <div className="flex gap-2">
           <Button

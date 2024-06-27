@@ -11,9 +11,9 @@ import { useDevicesRealtime } from "./modules/devices/hooks/use-devices";
 import { useDeviceConnection } from "./modules/devices/hooks/use-device-mutations";
 import { useSignalRContext } from "./modules/signalR/hooks/use-signal-r-context";
 import CardError from "./modules/shared/components/card-error";
-import Debugger from "./modules/home/components/debugger";
 import { useCheckUpdates } from "./modules/updater/hooks/use-check-updates";
 import UpdateDialog from "./components/custom/update-dialog";
+import { relaunch } from "@tauri-apps/api/process";
 
 const App = () => {
   const {
@@ -185,9 +185,10 @@ const App = () => {
   if (dataByWindowsUserQuery.isError)
     return (
       <CardError
+      data-tauri-drag-region
         className="h-screen"
         onRetry={() => {
-          dataByWindowsUserQuery.refetch();
+        relaunch()
         }}
       />
     );
@@ -208,9 +209,7 @@ const App = () => {
         <UpdateDialog update={update} cancellable={false} />
 
         {/* FLOATING FAB RIGHT */}
-        <div className="fixed bottom-4 right-4">
-          <Debugger />
-        </div>
+       
       </Suspense>
     </TooltipProvider>
   );
