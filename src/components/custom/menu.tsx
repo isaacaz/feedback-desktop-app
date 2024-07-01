@@ -1,8 +1,14 @@
-"use client"
+"use client";
 
-import { useCallback, useEffect, useState } from "react"
-import logo from "@/assets/logo.png"
-import { Globe, MessageCircle, MessageCircleMore, Mic, Sailboat } from "lucide-react"
+import { useCallback, useEffect, useState } from "react";
+import logo from "@/assets/logo.png";
+import {
+  Globe,
+  MessageCircle,
+  MessageCircleMore,
+  Mic,
+  Sailboat,
+} from "lucide-react";
 import {
   Menubar,
   MenubarCheckboxItem,
@@ -18,27 +24,27 @@ import {
   MenubarSubContent,
   MenubarSubTrigger,
   MenubarTrigger,
-} from "@/components/ui/menubar"
+} from "@/components/ui/menubar";
 
-import { AboutDialog } from "./about-dialog"
-import { MenuModeToggle } from "./menu-mode-toggle"
-import { Dialog, DialogTrigger } from "@/components/ui/dialog"
-import { appWindow } from "@tauri-apps/api/window"
-import { useAuthStore } from "@/store"
-import { useAppStore } from "@/store/use-app-store"
-import { open } from "@tauri-apps/api/shell"
+import { AboutDialog } from "./about-dialog";
+import { MenuModeToggle } from "./menu-mode-toggle";
+import { Dialog, DialogTrigger } from "@/components/ui/dialog";
+import { appWindow } from "@tauri-apps/api/window";
+import { useAuthStore } from "@/store";
+import { useAppStore } from "@/store/use-app-store";
+import { open } from "@tauri-apps/api/shell";
+
 export function Menu() {
-  const { user } = useAppStore()
+  const { user } = useAppStore();
   const closeWindow = useCallback(async () => {
     /*  const {  } = await import("@tauri-apps/plugin-window")
  
      appWindow.close() */
-  }, [])
-
-
+  }, []);
 
   return (
-    <div className="flex justify-between"
+    <div
+      className="flex justify-between"
       // controlsOrder="platform"
       // windowControlsProps={{ platform: "macos", className: "" }}
       data-tauri-drag-region
@@ -46,7 +52,11 @@ export function Menu() {
       <Menubar className="rounded-none border-b border-none pl-2 lg:pl-3">
         <MenubarMenu>
           <div className="inline-flex h-fit w-fit items-center text-primary dark:text-white">
-            <MessageCircleMore className="h-5 w-5" />
+            <img
+              className="h-5 w-5"
+              src="/feedback-icon.png"
+              alt="feedback-icon"
+            />
           </div>
         </MenubarMenu>
 
@@ -73,21 +83,14 @@ export function Menu() {
           </Dialog>
         </MenubarMenu>
 
-
         <MenubarMenu>
           <MenubarTrigger>Aplicaciones</MenubarTrigger>
           <MenubarContent forceMount>
-
-            <MenubarItem >
-              SAADS
-            </MenubarItem>
-
+            <MenubarItem>SAADS</MenubarItem>
           </MenubarContent>
         </MenubarMenu>
 
         <MenuModeToggle />
-
-
       </Menubar>
 
       <div className="h-8 flex">
@@ -95,7 +98,8 @@ export function Menu() {
         <button
           type="button"
           onClick={() => appWindow.minimize()}
-          className="inline-flex items-center justify-center max-h-8 w-[46px] cursor-default rounded-none bg-transparent text-black/90 hover:bg-black/[.05] active:bg-black/[.03] dark:text-white dark:hover:bg-white/[.06] dark:active:bg-white/[.04]">
+          className="inline-flex items-center justify-center max-h-8 w-[46px] cursor-default rounded-none bg-transparent text-black/90 hover:bg-black/[.05] active:bg-black/[.03] dark:text-white dark:hover:bg-white/[.06] dark:active:bg-white/[.04]"
+        >
           <svg
             width={10}
             height={1}
@@ -114,7 +118,8 @@ export function Menu() {
         <button
           type="button"
           onClick={() => appWindow.toggleMaximize()}
-          className="inline-flex items-center justify-center max-h-8 w-[46px] cursor-default rounded-none bg-transparent text-black/90 hover:bg-black/[.05] active:bg-black/[.03] dark:text-white dark:hover:bg-white/[.06] dark:active:bg-white/[.04]">
+          className="inline-flex items-center justify-center max-h-8 w-[46px] cursor-default rounded-none bg-transparent text-black/90 hover:bg-black/[.05] active:bg-black/[.03] dark:text-white dark:hover:bg-white/[.06] dark:active:bg-white/[.04]"
+        >
           <svg
             width={10}
             height={10}
@@ -133,7 +138,8 @@ export function Menu() {
         <button
           type="button"
           onClick={() => appWindow.close()}
-          className="inline-flex items-center justify-center max-h-8 w-[46px] cursor-default rounded-none bg-transparent text-black/90 hover:bg-[#c42b1c] hover:text-white active:bg-[#c42b1c]/90 dark:text-white">
+          className="inline-flex items-center justify-center max-h-8 w-[46px] cursor-default rounded-none bg-transparent text-black/90 hover:bg-[#c42b1c] hover:text-white active:bg-[#c42b1c]/90 dark:text-white"
+        >
           <svg
             width={10}
             height={10}
@@ -149,7 +155,6 @@ export function Menu() {
           </svg>
         </button>
       </div>
-
     </div>
-  )
+  );
 }

@@ -29,6 +29,7 @@ import { cn } from "@/lib/utils";
 import Markdown from "react-markdown";
 import { info, error } from "tauri-plugin-log-api";
 import UpdateDialog from "./update-dialog";
+import { confirm } from "@/modules/shared/components/confirm";
 
 export function AboutDialog() {
   const updateMutation = useCheckUpdates();
@@ -47,7 +48,13 @@ export function AboutDialog() {
   arch().then((x) => setArc(x));
 
   const onCheckUpdates = async () => {
-    updateMutation.mutate();
+    const response = await updateMutation.mutateAsync();
+
+    if (!response.shouldUpdate) {
+      confirm({
+        description: "No hay actualizaciones disponibles",
+      });
+    }
   };
 
   useEffect(() => {
@@ -59,7 +66,11 @@ export function AboutDialog() {
       <DialogContent className="overflow-clip pb-2">
         <DialogHeader className="flex items-center text-center">
           <div className="rounded-full bg-background p-[6px] text-slate-600 drop-shadow-none transition duration-1000 hover:text-slate-800 hover:drop-shadow-[0_0px_10px_rgba(0,10,50,0.50)] dark:hover:text-slate-400 ">
-            <Icons.logo className="h-12 w-12" />
+            <img
+              src={"/feedback-icon.png"}
+              className="size-12"
+              alt="Feedback Logo"
+            />
           </div>
 
           <DialogTitle className="flex flex-col items-center gap-2 pt-2">
