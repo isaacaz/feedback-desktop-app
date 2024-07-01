@@ -185,10 +185,10 @@ const App = () => {
   if (dataByWindowsUserQuery.isError)
     return (
       <CardError
-      data-tauri-drag-region
+        data-tauri-drag-region
         className="h-screen"
         onRetry={() => {
-        relaunch()
+          relaunch();
         }}
       />
     );
@@ -209,7 +209,6 @@ const App = () => {
         <UpdateDialog update={update} cancellable={false} />
 
         {/* FLOATING FAB RIGHT */}
-       
       </Suspense>
     </TooltipProvider>
   );
