@@ -31,9 +31,7 @@
       },
       "protocol": {
         "asset": true,
-        "assetScope": [
-          "**"
-        ]
+        "assetScope": ["**"]
       },
       "path": {
         "all": true
@@ -80,7 +78,7 @@
     "updater": {
       "active": true,
       "dialog": false,
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDIxNDA4MUJDMDY3QjI5MEIKUldRTEtYc0d2SUZBSWQ4VVZ5T0VwMDJNdVNaRjIzNHlLRjUyODZuQiswQU9XWGpBN3BrQ3V1NUUK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDhGOEQ2RkFERTFBMDBERTYKUldUbURhRGhyVytOajVGdmpkUjcwWTdNdE5scmJEQ25IMXlNUDBTNlB0TnBmSjBPTm5QVXZHdzQK",
       "endpoints": [
         "https://secac-updater.vercel.app/update?current_version={{current_version}}&target={{target}}&arch={{arch}}"
       ],
