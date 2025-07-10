@@ -1,7 +1,15 @@
-# Tauri + React + Typescript
+# FEEDBACK-DESKTOP-APP
 
-This template should help get you started developing with Tauri, React and Typescript in Vite.
+Aplicación de ecritorio para el sistema de seguimiento a la calidad de antención al cliente.
 
-## Recommended IDE Setup
+## Prerequisitos
 
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+https://v1.tauri.app/v1/guides/getting-started/prerequisites
+
+## Actualización de dependencias
+
+https://v1.tauri.app/v1/guides/development/updating-dependencies
+
+## Publicación
+
+https://v1.tauri.app/v1/guides/distribution/publishing
