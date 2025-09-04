@@ -1,5 +1,4 @@
 import Copyrigth from "@/modules/shared/components/copyrigth";
-import { Link } from "react-router-dom";
 
 export function Footer() {
   return (

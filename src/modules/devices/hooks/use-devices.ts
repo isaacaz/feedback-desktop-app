@@ -17,8 +17,6 @@ export const useDevices = (params?: FirebaseParamsQuery<DeviceWithoutId>, config
     ...config,
   });
 
-
-
 type Config = Omit<UndefinedInitialDataOptions<Device>, "queryKey" | "queryFn">;
 
 export const useDevice = (id: string, config?: Config) =>
@@ -56,8 +54,6 @@ export const useDeviceRealtime = (id: string) => {
 export const useDevicesRealtime = (params?: FirebaseParamsQuery<DeviceWithoutId>, config?: { enabled: boolean }) => {
   const queryClient = useQueryClient();
   //const { clearDevice } = useDeviceStore();
-
-
   useEffect(() => {
     if (!config?.enabled) return
     const unsubscribe = deviceService.getAllRealtime(

@@ -106,7 +106,7 @@ export function AboutDialog() {
           <div className="mr-auto flex flex-row gap-2">
             <Icons.world
               className="h-5 w-5 cursor-pointer transition hover:text-slate-300"
-              onClick={() => open("https://tarija.upds.edu.bo/SANDBOX/secac")}
+              onClick={() => open("https://tarija.upds.edu.bo/secac")}
             />
           </div>
 

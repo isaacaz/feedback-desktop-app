@@ -10,7 +10,6 @@ import {
 } from "firebase/firestore";
 import { User, UserWithoutId } from "../data/schema";
 import { FirebaseDB } from "@/firebase";
-//import roleService from "@/modules/roles/services/role-service";
 import { sanitizeData } from "@/lib/sanitize-data";
 import { FirebaseParamsQuery } from "@/modules/shared/types/firebase-params-query";
 
@@ -21,11 +20,11 @@ export type GetAllParams = {
     field: "idDepartment";
     operator: "<" | "<=" | "==" | "!=" | ">" | ">=";
     value: string;
-  }[],
+  }[];
   joins?: {
-    field: "rol"
-  }[]
-}
+    field: "rol";
+  }[];
+};
 
 const getAll = async (params?: FirebaseParamsQuery<UserWithoutId>) => {
   try {
@@ -55,7 +54,7 @@ const getAll = async (params?: FirebaseParamsQuery<UserWithoutId>) => {
           id: doc.id,
           //  rol,
         } as User;
-      }),
+      })
     );
 
     return data;
@@ -124,7 +123,7 @@ const create = async (data: UserWithoutId) => {
 
     const document = await addDoc(
       collection(FirebaseDB, FIREBASE_KEY),
-      sanitizeData(data),
+      sanitizeData(data)
     );
     return document.id;
   } catch (e: any) {
@@ -151,5 +150,4 @@ export default {
   create,
   update,
   getUsersByRole,
-
 };

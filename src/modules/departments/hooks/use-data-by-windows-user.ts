@@ -2,7 +2,6 @@ import { Command } from "@tauri-apps/api/shell";
 import { useQuery } from "@tanstack/react-query";
 import departmentService from "../services/department-service";
 import userService from "@/modules/users/services/user-service";
-import { useAppStore } from "@/store/use-app-store";
 import { useDebugger } from "@/store/use-debugger";
 
 export const useDataByWindowsUser = () => {

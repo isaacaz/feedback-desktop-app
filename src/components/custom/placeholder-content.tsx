@@ -8,7 +8,7 @@ export default function PlaceholderContent() {
         <div className="flex justify-center items-center h-full">
           <div className="flex flex-col relative">
             <img
-              src="/SANDBOX/secac/img/logo-light.png"
+              src="/secac/img/logo-light.png"
               alt="Placeholder Logo"
               className="size-60"
             />

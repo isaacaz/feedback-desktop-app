@@ -1,6 +1,5 @@
 import { ModeToggle } from "@/components/custom/mode-toggle";
 import { UserNav } from "@/components/admin-panel/user-nav";
-import { useAppStore } from "@/store/use-app-store";
 
 interface NavbarProps {
   title: string;

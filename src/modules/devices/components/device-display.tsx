@@ -2,15 +2,12 @@ import {
   Card,
   CardHeader,
   CardTitle,
-  CardDescription,
   CardContent,
   CardFooter,
 } from "@/components/ui/card";
 import {
   Power,
   PowerOff,
-  Sigma,
-  SigmaIcon,
   SmartphoneIcon,
   User,
 } from "lucide-react";
@@ -20,12 +17,10 @@ import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/store/use-app-store";
 import {
   useDeviceConnection,
-  useDeviceUpdate,
 } from "../hooks/use-device-mutations";
 import { useUser } from "@/modules/users/hooks/use-users";
 import { formatDistanceToNow } from "date-fns";
 import es from "date-fns/locale/es";
-import { SignalRContext } from "@/context/signal-r";
 import { useSignalRContext } from "@/modules/signalR/hooks/use-signal-r-context";
 import { Badge } from "@/components/ui/badge";
 

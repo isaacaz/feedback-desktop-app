@@ -6,7 +6,6 @@ import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { ThemeProvider } from "./components/custom/theme/theme-provider";
 import { listen } from "@tauri-apps/api/event";
-//import { SignalRProvider } from "./context/signal-r";
 import { SignalRProvider } from "./modules/signalR/context/signal-r";
 import { error, attachConsole } from "tauri-plugin-log-api";
 import Debugger from "./modules/home/components/debugger";
@@ -34,10 +33,7 @@ listen("tauri://close-requested", () => {
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <ThemeProvider defaultTheme="system" storageKey="theme">
     <QueryClientProvider client={queryClient}>
-      <SignalRProvider
-        //url='https://tarija.upds.edu.bo/SANDBOX/secac-api/device-connection'
-        url="https://tarija.upds.edu.bo/SANDBOX/secac-api/device-connection"
-      >
+      <SignalRProvider url="https://tarija.upds.edu.bo/secac-api/device-connection">
         <App />
       </SignalRProvider>
 
